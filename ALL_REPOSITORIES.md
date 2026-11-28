@@ -1,0 +1,49 @@
+# Complete Public Repository Index
+
+Account: [caitlynrandels-del](https://github.com/caitlynrandels-del)  
+Snapshot: 27 November 2026  
+Total public repositories: 30
+
+This list is the authoritative inventory for any future request to “review all GitHub.”  
+The solitary consolidated system is [Oroboro-Unified-System](https://github.com/caitlynrandels-del/Oroboro-Unified-System).
+
+| Repository | One-line description | URL |
+|------------|----------------------|-----|
+| Meta-Thesis | | https://github.com/caitlynrandels-del/Meta-Thesis |
+| epilepsy-sim | Oroboro relational simulation architecture testbed adapted for epilepsy and seizure dynamics | https://github.com/caitlynrandels-del/epilepsy-sim |
+| Orroboro-Wildfire-Sim-3D-Spatial- | Real-Time 3D Wildfire Visualization | https://github.com/caitlynrandels-del/Orroboro-Wildfire-Sim-3D-Spatial- |
+| Oroboro | Zero-dependency runtime that replaces document rendering with world instantiation; main systems index | https://github.com/caitlynrandels-del/Oroboro |
+| DnD_Widget_ChatGPT | | https://github.com/caitlynrandels-del/DnD_Widget_ChatGPT |
+| colorado-water-rights-assistant | Professional Colorado Water Rights Research Assistant | https://github.com/caitlynrandels-del/colorado-water-rights-assistant |
+| wii | | https://github.com/caitlynrandels-del/wii |
+| O.W.L.S | | https://github.com/caitlynrandels-del/O.W.L.S |
+| oroboro-launcher | CLI tool that turns source files/folders into runnable Oroboro apps | https://github.com/caitlynrandels-del/oroboro-launcher |
+| dnd_ar_widget | DnD Campaign AR widget | https://github.com/caitlynrandels-del/dnd_ar_widget |
+| ORB | Oroboro MemoryOS – layer that makes AI remember ongoing team context | https://github.com/caitlynrandels-del/ORB |
+| Track-Generator | Generates custom CatmullRom spline vectors within defined spatial boundaries | https://github.com/caitlynrandels-del/Track-Generator |
+| sky-ari-ai | World Simulation, AI, Logistics Solved, and OASIS | https://github.com/caitlynrandels-del/sky-ari-ai |
+| AegisMesh | Sky-Ari-AI self-healing logistics mesh | https://github.com/caitlynrandels-del/AegisMesh |
+| The-Live-Rig-Power-Play | Production-ready React application | https://github.com/caitlynrandels-del/The-Live-Rig-Power-Play |
+| metastatic-cascade-analysis | 1.21-million-run parameter sweep across organotropism configurations | https://github.com/caitlynrandels-del/metastatic-cascade-analysis |
+| State-Engine-Interface | OROBORO Stateful Particle Engine template | https://github.com/caitlynrandels-del/State-Engine-Interface |
+| Full-Interactive-React-App-Firefly-Edition- | Cyberpunk React mini-game with glowing cyan ORB | https://github.com/caitlynrandels-del/Full-Interactive-React-App-Firefly-Edition- |
+| Wattson-Widget | | https://github.com/caitlynrandels-del/Wattson-Widget |
+| SimulationEngine---Template---Stateful-Particle-Engine | Highly customizable stateful particle simulation engine | https://github.com/caitlynrandels-del/SimulationEngine---Template---Stateful-Particle-Engine |
+| Simulation-Platform-ORO- | Agent-based SIR/SEIR simulator | https://github.com/caitlynrandels-del/Simulation-Platform-ORO- |
+| Oroboro_Auto | Single-file dealer Service Lane visualizer | https://github.com/caitlynrandels-del/Oroboro_Auto |
+| BROADWAY-PROJECTION-MASTER | Living void stage — wireframe collector | https://github.com/caitlynrandels-del/BROADWAY-PROJECTION-MASTER |
+| caitlynrandels-del | Profile repository | https://github.com/caitlynrandels-del/caitlynrandels-del |
+| Paradox-Engine-via-Oroboro | Zero-dependency HTML5/JS breathing organic cell membrane | https://github.com/caitlynrandels-del/Paradox-Engine-via-Oroboro |
+| oroboro-os | Deterministic operating system built from Genesis, Nexus, Transcriber, Dictator, Levy | https://github.com/caitlynrandels-del/oroboro-os |
+| OpenSourceDATASim | Interactive React clinical simulation platform prototype | https://github.com/caitlynrandels-del/OpenSourceDATASim |
+| VisionRxGuesstimate | Apple Vision Pro app for rough prescription guesstimation | https://github.com/caitlynrandels-del/VisionRxGuesstimate |
+| oroboro-relay | Resilient ATC Companion using state reduction and relational simulation | https://github.com/caitlynrandels-del/oroboro-relay |
+| Oroboro-Widgets-KISS-Style-... | Small keep-it-simple Oroboro widgets | https://github.com/caitlynrandels-del/Oroboro-Widgets-KISS-Style-... |
+
+## Canonical Systems Index
+
+The most detailed mapping of every component to its implementing code lives here:  
+https://github.com/caitlynrandels-del/Oroboro/blob/main/SYSTEMS.md
+
+All numbers in every repository are model outputs, not measurements.  
+Speculative in-silico modeling only.
