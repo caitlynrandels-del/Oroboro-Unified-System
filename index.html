@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prismatic Roquela Launcher — Caitlyn Connor Randels</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0518 70%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e0e0ff;
+    overflow: hidden;
+    position: relative;
+  }
+  .prism-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(0,180,216,0.15) 0%, transparent 40%),
+      linear-gradient(45deg, rgba(138,43,226,0.12) 0%, transparent 50%),
+      linear-gradient(225deg, rgba(255,0,128,0.08) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    z-index: 1;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    letter-spacing: 0.15em;
+    z-index: 1;
+  }
+  .qr-container {
+    position: relative;
+    padding: 18px;
+    background: linear-gradient(135deg, #00c9a7, #3d5af1, #7b2cbf, #ff006e);
+    border-radius: 24px;
+    box-shadow: 
+      0 0 40px rgba(0,201,167,0.4),
+      0 0 80px rgba(123,44,191,0.3),
+      0 20px 60px rgba(0,0,0,0.6);
+    z-index: 1;
+    transition: transform 0.4s ease;
+  }
+  .qr-container:hover {
+    transform: scale(1.02) rotate(0.5deg);
+  }
+  .qr-inner {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 8px;
+  }
+  .qr-inner img {
+    display: block;
+    width: min(380px, 80vw);
+    height: auto;
+    border-radius: 8px;
+  }
+  .footer {
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    opacity: 0.55;
+    text-align: center;
+    z-index: 1;
+    line-height: 1.6;
+  }
+  .signature {
+    margin-top: 0.4rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #00d4ff, #ff006e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+</style>
+</head>
+<body>
+  <div class="prism-bg"></div>
+  <h1>Prismatic Roquela</h1>
+  <p class="subtitle">Self-Contained Entry · Full Spectrum</p>
+  <div class="qr-container">
+    <div class="qr-inner">
+      <img src="data:image/jpeg;base64,PLACEHOLDER_BASE64" alt="Roquela Prismatic QR — Full Image Contained">
+    </div>
+  </div>
+  <div class="footer">
+    Entire prismatic QR contained within this launcher.<br>
+    Independent of external systems.
+    <div class="signature">© 2026 Caitlyn Connor Randels. All rights reserved.</div>
+  </div>
+</body>
+</html>
