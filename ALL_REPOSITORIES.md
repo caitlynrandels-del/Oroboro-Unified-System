@@ -1,8 +1,8 @@
 # Complete Public Repository Index
 
 Account: [caitlynrandels-del](https://github.com/caitlynrandels-del)  
-Snapshot: 27 November 2026  
-Total public repositories: 30
+Snapshot: 30 November 2026  
+Total public repositories: 42
 
 This list is the authoritative inventory for any future request to “review all GitHub.”  
 The solitary consolidated system is [Oroboro-Unified-System](https://github.com/caitlynrandels-del/Oroboro-Unified-System).
@@ -39,6 +39,18 @@ The solitary consolidated system is [Oroboro-Unified-System](https://github.com/
 | VisionRxGuesstimate | Apple Vision Pro app for rough prescription guesstimation | https://github.com/caitlynrandels-del/VisionRxGuesstimate |
 | oroboro-relay | Resilient ATC Companion using state reduction and relational simulation | https://github.com/caitlynrandels-del/oroboro-relay |
 | Oroboro-Widgets-KISS-Style-... | Small keep-it-simple Oroboro widgets | https://github.com/caitlynrandels-del/Oroboro-Widgets-KISS-Style-... |
+| Oroboro-Unified-System | Single solitary consolidated system of all Oroboro work by Caitlyn Connor Randels. Master index of every repository, core framework synthesis from conversations and code, and the canonical entry point. Speculative modeling only. | https://github.com/caitlynrandels-del/Oroboro-Unified-System |
+| oroboro-peterson-sandbox | Speculative armchair Oroboro sandbox run on public Scott Peterson case material. Modeling only. No conclusions about guilt or innocence. A habeas denial is not a finding of guilt. | https://github.com/caitlynrandels-del/oroboro-peterson-sandbox |
+| oroboro-multidb-sim-v4 | Oroboro metastatic-cascade relational testbed v4: calibrated multi-database run, sponge and layer toggles, code and results. Speculative modeling only; no clinical claims. | https://github.com/caitlynrandels-del/oroboro-multidb-sim-v4 |
+| oroboro-multidb-sim-v3 | Oroboro metastatic-cascade relational testbed v3: code, summaries, charts, and sweep results (plus archived earlier iterations). Speculative modeling only; no clinical claims. | https://github.com/caitlynrandels-del/oroboro-multidb-sim-v3 |
+| oroboro-case-analysis | Speculative Oroboro ecosystem (3D tank) modeling of two public case records, Ramsey and Peterson. Public data only; no conclusions about guilt or innocence. | https://github.com/caitlynrandels-del/oroboro-case-analysis |
+| oroboro-dejavu-hivemind-epilepsy | Oroboro relational 3D fish-tank testbed exploring déjà vu, hive-mind synchronization, and epilepsy, with vertigo/tooth/ENT layers and substances as knobs. Speculative modeling only; no clinical claims, no dosing advice. | https://github.com/caitlynrandels-del/oroboro-dejavu-hivemind-epilepsy |
+| oroboro-metastasis-ecosystem | Concurrent 3D stochastic ecosystem model of metastatic dissemination (schematic + bio-grounded runs). Speculative modeling only; no clinical claims. | https://github.com/caitlynrandels-del/oroboro-metastasis-ecosystem |
+| oroboro-metastasis-wall | Wide-variable ('wall') run of a concurrent 3D stochastic ecosystem model of metastatic dissemination: 15,000 paired tanks, 24 candidate inputs, code, results, charts. Speculative modeling only; no clinical claims. | https://github.com/caitlynrandels-del/oroboro-metastasis-wall |
+| oroboro-prevention-paper | Statistical post-processing tables and script for the prevention-lever analysis of a metastatic-cascade simulation sweep. Speculative modeling only; no clinical claims. | https://github.com/caitlynrandels-del/oroboro-prevention-paper |
+| oroboro-skeletal | Small tested prototype: chunk-grid decomposition of a placeholder skeleton, plus rhythm/tempo analysis tools. Code only; example data. Speculative modeling only. | https://github.com/caitlynrandels-del/oroboro-skeletal |
+| oroboro-redstone-unified | All Oroboro hub systems combined into one runnable circuit built only from Minecraft redstone gates, a fuzzy '?' gate and a fixSyntax channel. Speculative modeling only. | https://github.com/caitlynrandels-del/oroboro-redstone-unified |
+| oroboro-repo-log | Catalog and November 28, 2026 additions log for Oroboro GitHub repositories | https://github.com/caitlynrandels-del/oroboro-repo-log |
 
 ## Canonical Systems Index
 

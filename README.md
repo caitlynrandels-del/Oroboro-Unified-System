@@ -14,7 +14,7 @@ This repository is the master entry point. It synthesizes every conversation thr
 When you (or any future agent) are asked to “review all GitHub,” “review all my GitHub,” or “look at everything,” the correct scope is:
 
 1. This unified system (the canonical index and synthesis), **and**
-2. The complete historical set of repositories under the account `caitlynrandels-del` (approximately 30 public repositories as of 27 Nov 2026).
+2. The complete historical set of repositories under the account `caitlynrandels-del` (approximately 42 public repositories as of 30 Nov 2026).
 
 Do not treat this new repository as a replacement that erases the others. It is the solitary system that knows about and points to all of them.
 
@@ -47,7 +47,7 @@ quick fix → UPDATE ALL → undo → Timestamp → do it again → use “synta
 
 ## Full Repository Index
 
-See [ALL_REPOSITORIES.md](ALL_REPOSITORIES.md) for the complete list of every public repository as of 27 November 2026, with one-line descriptions.
+See [ALL_REPOSITORIES.md](ALL_REPOSITORIES.md) for the complete list of every public repository as of 30 November 2026, with one-line descriptions.
 
 Key related repositories (non-exhaustive):
 
@@ -78,5 +78,5 @@ Everything else is a part that can be isolated, reduced, and recombined back int
 
 ---
 
-*Updated 27 November 2026.*  
+*Updated 30 November 2026.*  
 *Speculative modeling only.*
