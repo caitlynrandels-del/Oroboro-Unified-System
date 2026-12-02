@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oroboro Widget Launcher</title>
+<style>
+  :root { --bg:#0a0e17; --card:#121826; --accent:#6ee7b7; --text:#e5e7eb; --muted:#9ca3af; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:1rem; }
+  h1 { font-size:1.4rem; margin:0.5rem 0; font-weight:600; }
+  .sub { color:var(--muted); font-size:0.85rem; margin-bottom:1.2rem; text-align:center; max-width:520px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0.6rem; width:100%; max-width:560px; }
+  .btn { background:var(--card); border:1px solid #1f2937; border-radius:12px; padding:0.9rem 0.5rem; text-align:center; cursor:pointer; transition:all 0.15s; font-size:0.9rem; }
+  .btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+  .btn.active { border-color:var(--accent); background:#0f172a; }
+  .panel { margin-top:1.2rem; background:var(--card); border-radius:16px; padding:1rem; width:100%; max-width:560px; min-height:180px; border:1px solid #1f2937; }
+  .log { font-family:ui-monospace,SFMono-Regular,monospace; font-size:0.78rem; line-height:1.45; white-space:pre-wrap; color:#d1d5db; max-height:280px; overflow:auto; }
+  .status { margin-top:0.6rem; font-size:0.8rem; color:var(--accent); }
+  .thumb { width:72px; height:72px; border-radius:16px; background:linear-gradient(135deg,#6ee7b7,#3b82f6); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.4rem; margin-bottom:0.4rem; box-shadow:0 4px 12px rgba(110,231,183,0.25); }
+</style>
+</head>
+<body>
+  <div class="thumb">O</div>
+  <h1>Oroboro Launcher</h1>
+  <p class="sub">Click a system. Condensed shared logic runs. Interact with the parts.</p>
+
+  <div class="grid" id="grid"></div>
+  <div class="panel">
+    <div class="log" id="log">Select a system to begin.</div>
+    <div class="status" id="status"></div>
+  </div>
+
+<script>
+const systems = [
+  { id:'genesis', name:'Genesis', desc:'Origin identity' },
+  { id:'nexus', name:'Nexus', desc:'Register + recombine' },
+  { id:'oasis', name:'Oasis', desc:'Salience gate' },
+  { id:'mesh', name:'Mesh', desc:'Polarity consensus' },
+  { id:'levy', name:'Levy', desc:'Weight ledger' },
+  { id:'pipeline', name:'Pipeline', desc:'Full isolate→recombine' },
+  { id:'sponge', name:'Sponge', desc:'Absorption buffer' },
+  { id:'damper', name:'Damper', desc:'Homeostasis' }
+];
+
+const logEl = document.getElementById('log');
+const statusEl = document.getElementById('status');
+const grid = document.getElementById('grid');
+
+systems.forEach(s => {
+  const b = document.createElement('div');
+  b.className = 'btn';
+  b.innerHTML = `<strong>${s.name}</strong><br><span style="font-size:0.7rem;color:#9ca3af">${s.desc}</span>`;
+  b.onclick = () => run(s.id, b);
+  grid.appendChild(b);
+});
+
+function append(text) {
+  logEl.textContent += (logEl.textContent ? '\n' : '') + text;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function run(id, btn) {
+  document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  logEl.textContent = '';
+  statusEl.textContent = '';
+
+  // Condensed shared logic simulation
+  const n = Math.random()*0.4+0.3, t=Math.random()*0.5, c=Math.random()*0.6, r=Math.random()*0.5;
+  const S = 0.30*n + 0.25*t + 0.25*c + 0.20*r;
+  const gate = S>=0.65 ? 'COMMIT' : S>=0.325 ? 'BUFFER' : 'RECYCLE';
+
+  if (id === 'oasis') {
+    append(`Oasis score: ${S.toFixed(2)} → ${gate}`);
+  } else if (id === 'genesis') {
+    append('Genesis: "I am the OG avatar"\nWeight: ∞\nAll histories mirror here.');
+  } else if (id === 'nexus') {
+    append('Nexus registered 4 parts.\nRecombined → whole with metrics.');
+  } else if (id === 'mesh') {
+    append('Mesh: 6 locked pairs, 2 frustrated odd-loop edges.');
+  } else if (id === 'levy') {
+    append('Levy assessed: colonize +14, clear +1\nTotal weight rising. Pulse pressure up.');
+  } else if (id === 'sponge') {
+    append('Sponge absorbed 42 / 50 capacity.\nOverflow spill: 0. Release into reconciliation.');
+  } else if (id === 'damper') {
+    append('Damper: previous 28, spikes 3 → next threshold raised toward rest 40.');
+  } else if (id === 'pipeline') {
+    append('Isolate → 3 parts');
+    append(`Reduce + Oasis → ${gate}`);
+    append('Mesh consensus applied');
+    append('Levy weighted + delta reconciled');
+    append('Nexus recombined');
+    append(Math.random()>0.4 ? 'Observable equivalence confirmed.' : 'Damper feedback → reprocess.');
+  }
+  statusEl.textContent = 'Shared logic only — no duplication.';
+}
+</script>
+</body>
+</html>
