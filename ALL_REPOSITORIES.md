@@ -1,8 +1,8 @@
 # Complete Public Repository Index
 
 Account: [caitlynrandels-del](https://github.com/caitlynrandels-del)  
-Snapshot: 30 November 2026  
-Total public repositories: 42
+Snapshot: 1 December 2026  
+Total public repositories: 43
 
 This list is the authoritative inventory for any future request to “review all GitHub.”  
 The solitary consolidated system is [Oroboro-Unified-System](https://github.com/caitlynrandels-del/Oroboro-Unified-System).
@@ -51,6 +51,7 @@ The solitary consolidated system is [Oroboro-Unified-System](https://github.com/
 | oroboro-skeletal | Small tested prototype: chunk-grid decomposition of a placeholder skeleton, plus rhythm/tempo analysis tools. Code only; example data. Speculative modeling only. | https://github.com/caitlynrandels-del/oroboro-skeletal |
 | oroboro-redstone-unified | All Oroboro hub systems combined into one runnable circuit built only from Minecraft redstone gates, a fuzzy '?' gate and a fixSyntax channel. Speculative modeling only. | https://github.com/caitlynrandels-del/oroboro-redstone-unified |
 | oroboro-repo-log | Catalog and November 28, 2026 additions log for Oroboro GitHub repositories | https://github.com/caitlynrandels-del/oroboro-repo-log |
+| oroboro-sports-launcher | Oroboro Sports Launcher: speculative multi-sport simulations and an unofficial NHL 27-style experience, built on the Oroboro framework. Speculative modeling only. | https://github.com/caitlynrandels-del/oroboro-sports-launcher |
 
 ## Canonical Systems Index
 
