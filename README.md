@@ -27,6 +27,17 @@ Core idea:
 
 It has been applied to consciousness mapping, metastatic cascade modeling, epilepsy/seizure dynamics, ATC resilience, wildfire ecology, magnetic-launch analogies, and many interactive spatial experiences for Apple Vision Pro.
 
+## Platforms and Universality
+
+**The framework itself is platform-agnostic.** Grids, meshes, state reduction, relational simulation, Nexus/Transcriber/Dictator/Levy/Genesis, and delta reconciliation are abstract. A grid system is a grid system.
+
+- The majority of implementations are already universal: pure HTML/JS (runs in any modern browser, including Android Chrome, Linux, Windows, Lenovo devices, etc.) or Python (runs anywhere Python does, including Android via Termux).
+- Key interactive prototypes (oroboro-relay `index.html`, oroboro-world, oroboro-twin, sports-launcher, most metastasis/epilepsy visualizations, etc.) work cross-platform out of the box.
+- VisionOS / Apple Vision Pro emphasis appears in documentation, the launcher tooling, and a small number of spatial prototypes (notably VisionRxGuesstimate and optional SwiftUI in oroboro-relay). These are additive extensions for immersive experiences, not requirements. The web and Python versions remain fully independent.
+- Android, desktop (Linux/Windows/Lenovo), and other platforms: most apps can be made installable via Progressive Web App (PWA) manifests. A shared lightweight Android WebView shell can also host any of the HTML apps. Python simulations run natively on Linux or via Termux on Android.
+
+No fundamental lock-in to Apple. Spatial/VisionOS work is optional.
+
 ## Core Components (from conversations and code)
 
 | Component | Role |
@@ -81,5 +92,5 @@ Everything else is a part that can be isolated, reduced, and recombined back int
 
 ---
 
-*Updated 2 December 2026.*  
+*Updated 3 December 2026.*  
 *Speculative modeling only.*
