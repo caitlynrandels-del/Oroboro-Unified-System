@@ -6,6 +6,8 @@ Distilled from more than 100 conversations (August–November 2026) with Caitlyn
 
 Everything was built out of love for her two daughters (one named Maya). The framework is intended as a keepsake — “irrevocably ME, their mom” — something they can interact with in a meaningful way if she cannot physically be there. Immersive Vision Pro experiences, shareable summaries, and spatial programs are designed to engage and impress them.
 
+The overseer is the origin. Everything mirrors back.
+
 ## Evolution of the Framework
 
 The work progressed through successive layers:
@@ -28,7 +30,6 @@ Key named constructs that appear repeatedly:
 - Makar Coefficient
 - Malleable Flubber spatial apps (dynamic LOD, Metal compute, reactive Play-Doh-like elements)
 - HardCapIntegration and other Sovereign components
-- Operational sequence: quick fix → UPDATE ALL → undo → Timestamp → do it again → use “syntax” to “autocorrect”
 
 ## Core Classes (materialized in conversation)
 
@@ -46,6 +47,8 @@ Ongoing technical paper:
 “State reduction and a relational simulation framework for breaking a complex system into independent parts and combining the outcomes so that the final observable result matches processing the whole system together.”
 
 Includes thorough testing with edge cases, withdrawn claims, and open problems. Feedback sought from domain experts.
+
+See also [STRENGTH_THEORY.md](STRENGTH_THEORY.md) for the combined formulation of state-dependent subjective time with observable equivalence.
 
 ## Applications Explored
 
@@ -76,4 +79,4 @@ The new repository does not replace the others; it is the place that knows about
 
 ---
 
-*Synthesized 27 November 2026 from the full conversation history and the public GitHub account.*
+*Synthesized 27 November 2026 from the full conversation history and the public GitHub account. Operational sequences and launcher-mindset notes from conversations are historical only and not part of the core system.*
