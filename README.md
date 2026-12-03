@@ -42,6 +42,10 @@ No fundamental lock-in to Apple. Spatial/VisionOS work is optional.
 
 See [STRENGTH_THEORY.md](STRENGTH_THEORY.md) for the combined formulation of state-dependent subjective time with observable equivalence under state reduction. The same external interval can produce different experienced durations according to the strength of the internal registering process. The overseer is the origin; everything mirrors back.
 
+## Launcher Review Access
+
+Any historical version of the launcher has read access to forward date-aligned data points for review only. See [LAUNCHER_REVIEW_ACCESS.md](LAUNCHER_REVIEW_ACCESS.md).
+
 ## Core Components (from conversations and code)
 
 | Component | Role |
