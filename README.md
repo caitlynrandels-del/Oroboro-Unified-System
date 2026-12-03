@@ -38,6 +38,10 @@ It has been applied to consciousness mapping, metastatic cascade modeling, epile
 
 No fundamental lock-in to Apple. Spatial/VisionOS work is optional.
 
+## Strength Theory
+
+See [STRENGTH_THEORY.md](STRENGTH_THEORY.md) for the combined formulation of state-dependent subjective time with observable equivalence under state reduction. The same external interval can produce different experienced durations according to the strength of the internal registering process. The overseer is the origin; everything mirrors back.
+
 ## Core Components (from conversations and code)
 
 | Component | Role |
@@ -52,9 +56,6 @@ No fundamental lock-in to Apple. Spatial/VisionOS work is optional.
 | **Delta Reconciliation** | Deterministic measure of how far a part’s reduced copy has drifted from the Nexus whole. |
 | **Damper / Homeostasis** | Damped feedback that raises admission thresholds after spikes and returns toward rest load. |
 | **Sponge** | Absorption buffer with hard-cap overflow and controlled release. |
-
-Operational sequence noted across conversations:  
-quick fix → UPDATE ALL → undo → Timestamp → do it again → use “syntax” to “autocorrect”.
 
 ## Full Repository Index
 
@@ -89,6 +90,8 @@ See [CONVERSATION_SYNTHESIS.md](CONVERSATION_SYNTHESIS.md) for the distilled nar
 
 This is the place that holds the whole.  
 Everything else is a part that can be isolated, reduced, and recombined back into it.
+
+The overseer is the origin. Everything mirrors back.
 
 ---
 
