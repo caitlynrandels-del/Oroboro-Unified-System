@@ -1,5 +1,43 @@
 # Publications audit log
 
+## Entry — 2 December 2026, 8:09 PM CT (America/Chicago)
+
+**Auditor:** Grok Bot  
+**Scope:** Follow-up update authorized by Caitlyn Randels (“Update all using”), limited to `Oroboro-Unified-System` on `main`.  
+**Writes:** This commit only. Other repositories were not modified. GitHub Pages was not enabled.
+
+Oroboro content is speculative modeling only.
+
+### What was checked
+
+- Public repository count for `caitlynrandels-del` is 45. The previous index (`ALL_REPOSITORIES.md`, snapshot 1 December 2026) listed 43, including `oroboro-sports-launcher`, and omitted `oroboro-twin` and `oroboro-world`. No listed repository has disappeared.
+- GitHub Pages is still not enabled for `oroboro-twin`, `oroboro-world`, and `oroboro-sports-launcher` (`has_pages` is false; advertised github.io URLs return 404). That remains pending. Pages was not turned on in this run.
+- Compiled chat “Perpendicular Spreadsheet & Cross-Plane Lattice Conversation” (dated 2026-12-02, by Caitlyn Randels) was added to `publications/` as clean Markdown. Every number from the source was kept verbatim.
+- Referenced deliverable files were searched across all public `caitlynrandels-del` repositories (code search by filename and by the word “perpendicular,” plus workspace copies). **Not found in any public repo, so not linked:** `perpendicular_spreadsheet.html`, `perpendicular_spreadsheet_loaded.html`, `minimal_perpendicular_lattice.html`, `oroboro_launch_fits.png`. Also not found as repo files: `Magnetic_Launch_GoalSeek_Continuation.pdf` (named as a source in the chat). `Metastasis_HeatTrace_CaseStudy.md` already exists in `Oroboro/consciousness-mapping/`. The prevention-paper CSVs named in the chat (`analysis/single_lever_with_CI.csv`, `analysis/bliss_interactions.csv`, `analysis/per_cancer_with_CI.csv`) do exist and are linked from the new publication.
+
+### What was added in this commit
+
+- `ALL_REPOSITORIES.md` — snapshot date 2 December 2026, total 45, with `oroboro-twin` and `oroboro-world` (real repo descriptions; created/last-push times in America/Chicago). Note that GitHub Pages is not yet enabled for twin, world, and sports-launcher.
+- `README.md` — count and date updated to 45 repositories as of 2 December 2026; twin, world, and sports-launcher added to the key-repos list, with the same Pages-pending caveat.
+- `publications/Perpendicular_Spreadsheet_and_Cross-Plane_Lattice.md` — compiled chat, with archival header and a speculative-modeling note.
+- This audit-log entry.
+
+### What remains open (unchanged from the 30 November 2026 audit)
+
+- Cascade v1–v5 original PDF/Word binaries, and the stub `Sponge_and_Layer_Effects_in_a_Calibrated_Metastatic_Cascade_Model.md` that claims a 50-page extract it does not contain.
+- epilepsy-sim compiled DOCX/PDF (builders and SVG pages are present; the compiled file is not).
+- Prevention-lever manuscript text (tables and script only in `oroboro-prevention-paper`).
+- Gemini shares `https://share.gemini.google/fai4zKwu3Nx4` and `https://share.gemini.google/qWQOZj1jK5Ur` (share pages inaccessible; no transcript recovered).
+- Meta-Thesis `https://www.meta.ai/share/a/6ac6c8ff-660d-449a-a876-b501d4e5ff5a` (repo is only the link; transcript not recovered).
+- Grok share “Cold Case for Oroboro System Analysis” (title/og only; full conversation not recovered).
+- `Oroboro_IP_Screen_for_Counsel.pdf` remains withheld from public `publications/` (counsel/IP draft).
+- Optional consolidation only: `Oroboro_Research_Submission.md` and other papers already present in `Oroboro/consciousness-mapping/` were not copied here.
+- New in this run, not yet in any public repo: `perpendicular_spreadsheet.html`, `perpendicular_spreadsheet_loaded.html`, `minimal_perpendicular_lattice.html`, `oroboro_launch_fits.png`.
+
+---
+
+## Entry — 30 November 2026, America/Chicago (original audit)
+
 **Auditor:** Grok Bot  
 **Date:** 30 November 2026, America/Chicago  
 **Scope:** All GitHub repositories under `caitlynrandels-del` (42 public repositories; default branch `main`). Check for papers, documents, and links indicated for upload or publication, and whether they already exist in `Oroboro-Unified-System/publications/` or an equivalent folder in the originating repo.  
