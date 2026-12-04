@@ -40,7 +40,25 @@ In the 80,000-tank ecosystem:
 | S* from month 60 | 6.41% | 53.39% | Containment |
 | S* from month 108 | 11.44% | 53.16% | Containment |
 
-S* eliminated overt colonies but increased the dormant reservoir (containment). The combination with candidate inputs reduced both overt colonies and the reservoir (clearance). Residual overt probability rose monotonically with delayed activation of the closed loop. A predator stage on the baseline produced modest clearance but did not convert S* containment into clearance of comparable size.
+*Table 1. Selected outcomes from the 80,000-tank forward run (Wilson 95% CIs where shown). Results are pooled across five schematic cancer types.*
+
+S* eliminated overt colonies but increased the dormant reservoir (containment). The combination with candidate inputs reduced both overt colonies and the reservoir (clearance). Residual overt probability rose monotonically with delayed activation of the closed loop.
+
+The nine candidate inputs that remained consistent (stuck) across seed halves in the prior wall run, and that produced clearance when combined with S*, are listed below. Each is a schematic model input assigned a uniform weak prior; none is a recommendation or claim of clinical effect. No differential effectiveness by cancer type is reported; outcomes are pooled.
+
+| Model input | Family (schematic) | Primary mapped channels (model) |
+|-------------|--------------------|---------------------------------|
+| ginsenoside Rg3 | Traditional-medicine analog | detach −, colonization −, circ. clearance +, permeability − |
+| artemisinin (DHA) | Traditional-medicine analog | wake −, circ. clearance +, detach −, colonization −, immune + |
+| curcumin | Traditional-medicine analog | detach −, colonization −, immune +, wake − |
+| astragalus APS | Traditional-medicine analog | immune +, circ. clearance + |
+| EGCG | Traditional-medicine analog | circ. clearance +, wake −, colonization −, detach − |
+| mistletoe VA | Traditional-medicine analog | immune + |
+| Manganese (Mn) | Element analog | immune + |
+| Selenium (Se) | Element analog | immune + |
+| Magnesium (Mg) | Element analog | immune + |
+
+*Table 2. Nine candidate inputs whose effects remained consistent in the wall run and that, when added to S*, converted containment to clearance in the 80,000-tank experiment. All entries are schematic model inputs with assumed priors.*
 
 ## 4. Discussion
 
