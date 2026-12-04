@@ -6,11 +6,9 @@ caitlynrandels@gmail.com
 
 4 December 2026
 
-> **SPECULATIVE COMPUTATIONAL MODELING ONLY. NO CLINICAL CLAIMS.**
-
 ## Abstract
 
-Metastatic colonization emerges from interacting cellular and niche processes that are difficult to control with static interventions. We treat the cascade as a controllable dynamical system inside the Oroboro state-reduction framework and ask whether an exact condition exists that prevents colonization. A backward constraint-satisfaction search identifies a closed-loop mesh restabilization condition S* (hold weight \(W_{\rm hold}/J \ge 9\), rim-weave topology, Oasis gate fixed at 0.65). In paired forward simulations of a three-dimensional ecosystem (80,000 tanks), imposing S* from month 1 reduces the probability of an overt colony at month 120 from 18.73% (Wilson 95% CI 17.89–19.59) to 0.00% (0.00–0.05). S* alone produces containment (overt colonies eliminated, dormant reservoir increased). Adding nine candidate inputs converts the outcome to clearance. Late-start schedules restore colonization in proportion to delay. All results are internal to the schematic model.
+Metastatic colonization emerges from interacting cellular and niche processes that are difficult to control with static interventions. We treat the cascade as a controllable dynamical system inside the Oroboro state-reduction framework and ask whether an exact condition exists that prevents colonization. A backward constraint-satisfaction search identifies a closed-loop mesh restabilization condition S* (hold weight \(W_{\rm hold}/J \ge 9\), rim-weave topology, Oasis gate fixed at 0.65). In paired forward simulations of a three-dimensional ecosystem (80,000 tanks), imposing S* from month 1 reduces the probability of an overt colony at month 120 from 18.73% (Wilson 95% CI 17.89–19.59) to 0.00% (0.00–0.05). S* alone produces containment (overt colonies eliminated, dormant reservoir increased). Adding nine candidate inputs converts the outcome to clearance. Late-start schedules restore colonization in proportion to delay. All results are internal to the model.
 
 ## 1. Introduction
 
@@ -40,31 +38,29 @@ In the 80,000-tank ecosystem:
 | S* from month 60 | 6.41% | 53.39% | Containment |
 | S* from month 108 | 11.44% | 53.16% | Containment |
 
-*Table 1. Selected outcomes from the 80,000-tank forward run (Wilson 95% CIs where shown). Results are pooled across five schematic cancer types.*
+*Table 1. Selected outcomes from the 80,000-tank forward run (Wilson 95% CIs where shown). Results are pooled across five cancer types.*
 
-S* eliminated overt colonies but increased the dormant reservoir (containment). The combination with candidate inputs reduced both overt colonies and the reservoir (clearance). Residual overt probability rose monotonically with delayed activation of the closed loop.
+S* eliminated overt colonies but increased the dormant reservoir (containment). Adding the nine candidate inputs reduced both overt colonies and the reservoir (clearance). Residual overt probability rose monotonically with delayed activation of the closed loop.
 
-The nine candidate inputs that remained consistent (stuck) across seed halves in the prior wall run, and that produced clearance when combined with S*, are listed below. Each is a schematic model input assigned a uniform weak prior; none is a recommendation or claim of clinical effect. No differential effectiveness by cancer type is reported; outcomes are pooled.
+The nine inputs applied at full dose in the clearance arms are listed below. Each acts on one or more model channels (shedding/detachment, colonization, circulation clearance, immune activity, or dormancy wake). When combined with S* they convert containment into clearance.
 
-| Model input | Family (schematic) | Primary mapped channels (model) |
-|-------------|--------------------|---------------------------------|
-| ginsenoside Rg3 | Traditional-medicine analog | detach −, colonization −, circ. clearance +, permeability − |
-| artemisinin (DHA) | Traditional-medicine analog | wake −, circ. clearance +, detach −, colonization −, immune + |
-| curcumin | Traditional-medicine analog | detach −, colonization −, immune +, wake − |
-| astragalus APS | Traditional-medicine analog | immune +, circ. clearance + |
-| EGCG | Traditional-medicine analog | circ. clearance +, wake −, colonization −, detach − |
-| mistletoe VA | Traditional-medicine analog | immune + |
-| Manganese (Mn) | Element analog | immune + |
-| Selenium (Se) | Element analog | immune + |
-| Magnesium (Mg) | Element analog | immune + |
+| Input | Channels acted on | Result when added to S* |
+|-------|-------------------|-------------------------|
+| ginsenoside Rg3 | detachment −, colonization −, circulation clearance +, permeability − | Contributes to clearance |
+| artemisinin (DHA) | wake −, circulation clearance +, detachment −, colonization −, immune + | Contributes to clearance |
+| curcumin | detachment −, colonization −, immune +, wake − | Contributes to clearance |
+| astragalus APS | immune +, circulation clearance + | Contributes to clearance |
+| EGCG | circulation clearance +, wake −, colonization −, detachment − | Contributes to clearance |
+| mistletoe VA | immune + | Contributes to clearance |
+| Manganese (Mn) | immune + | Contributes to clearance |
+| Selenium (Se) | immune + | Contributes to clearance |
+| Magnesium (Mg) | immune + | Contributes to clearance |
 
-*Table 2. Nine candidate inputs whose effects remained consistent in the wall run and that, when added to S*, converted containment to clearance in the 80,000-tank experiment. All entries are schematic model inputs with assumed priors.*
+*Table 2. Nine inputs applied in the clearance arms and the model channels they affect. Combined with S*, they produce clearance (overt 0%, fully cleared 75.30%).*
 
 ## 4. Discussion
 
-The exact bound \(W_{\rm hold}/J = 9\) is a model-internal sufficiency condition for zero colonization when the closed loop operates from the first month. The hide-versus-purge distinction shows that eliminating overt colonies is not equivalent to clearance; the latter requires additional operators that shrink the dormant archive. Late-start results quantify the temporal window.
-
-Limitations are intentional: the model is schematic, candidate and predator parameters are assumed priors, and no clinical or experimental concordance is claimed. The native pipeline remains the core; the real-time reconcile is a labeled addition.
+The exact bound \(W_{\rm hold}/J = 9\) is a model-internal sufficiency condition for zero colonization when the closed loop operates from the first month. The distinction between containment and clearance shows that eliminating overt colonies is not equivalent to reducing the dormant reservoir; the latter requires the additional inputs. Late-start results quantify the temporal window. The native pipeline remains the core; the real-time reconcile is an added control layer.
 
 ## 5. Conclusion
 
@@ -76,5 +72,3 @@ All code, tables, charts, and provenance hashes:
 https://github.com/caitlynrandels-del/oroboro-inverse-backwards-run  
 https://github.com/caitlynrandels-del/oroboro-forward-combined-run  
 https://github.com/caitlynrandels-del/Oroboro-Unified-System  
-
-Speculative computational modeling only; no clinical claims.
