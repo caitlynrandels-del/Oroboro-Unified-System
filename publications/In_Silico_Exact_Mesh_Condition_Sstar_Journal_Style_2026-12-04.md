@@ -20,7 +20,7 @@ We use a state-reduction architecture in which independent parts are processed a
 
 The native Oroboro conjunctive pipeline (Genesis, Oasis gate, NaCl polarity mesh, mesh consensus, Dictator–Transcriber ledger, Levy weighting, Nexus, and damped reconciliation) was retained. A real-time closed-loop reconcile was added that, after every seating event, applies a Levy-weighted hold field and restabilizes each niche to the minimum-energy configuration that frustrates every occupied edge. Exhaustive search over occupancy patterns established the bound \(W_{\rm hold}/J = 9\).
 
-Forward tests used a 24³ voxel ecosystem (seven organs, shared bloodstream, cilia-carpet tethers). Arms were paired on identical seeds, parameters, and shock schedules. Primary arms: baseline, S* from month 1, S* plus nine candidate inputs, and late-start ladders (months 12, 60, 108). A separate predator/carpet-damping stage was run on a ledger-on baseline. Statistics used Wilson and Clopper–Pearson intervals; accounting checks required whole-versus-parts identity and zero reconciliation failures.
+Forward tests used a 24³ voxel ecosystem (seven organs, shared bloodstream, cilia-carpet tethers). Arms were paired on identical seeds, parameters, and shock schedules. Primary arms: baseline, S* from month 1, S* plus nine candidate inputs, and late-start ladders (months 12, 60, 108). A separate predator/carpet-damping stage was run on a ledger-on baseline. Statistics used Wilson and Clopper–Pearson intervals; accounting checks required whole-versus-parts identity and zero reconciliation failures. Five cancer types were simulated: colorectal, ER+ breast, lung, melanoma, and prostate.
 
 ## 3. Results
 
@@ -42,7 +42,7 @@ In the 80,000-tank ecosystem:
 
 S* eliminated overt colonies but increased the dormant reservoir (containment). Adding the nine candidate inputs reduced both overt colonies and the reservoir (clearance). Residual overt probability rose monotonically with delayed activation of the closed loop.
 
-The nine inputs applied at full dose in the clearance arms are listed below. Each acts on one or more model channels (shedding/detachment, colonization, circulation clearance, immune activity, or dormancy wake). When combined with S* they convert containment into clearance.
+The nine inputs applied at full dose in the clearance arms act on model channels (detachment −, colonization −, circulation clearance +, immune +, wake −). Combined with S* they convert containment into clearance across all five cancer types.
 
 | Input | Channels acted on | Result when added to S* |
 |-------|-------------------|-------------------------|
@@ -56,15 +56,27 @@ The nine inputs applied at full dose in the clearance arms are listed below. Eac
 | Selenium (Se) | immune + | Contributes to clearance |
 | Magnesium (Mg) | immune + | Contributes to clearance |
 
-*Table 2. Nine inputs applied in the clearance arms and the model channels they affect. Combined with S*, they produce clearance (overt 0%, fully cleared 75.30%).*
+*Table 2. Nine inputs applied in the clearance arms and the model channels they affect.*
+
+Clearance results by cancer type (S* + candidates arm, paired differences versus baseline):
+
+| Cancer type | P(overt) baseline → S*+cand. | Δ P(fully cleared) | Δ dormant cells/tank |
+|-------------|-------------------------------|---------------------|------------------------|
+| Colorectal | 26.1% → 0% | +24.6 points | −0.80 |
+| ER+ Breast | 14.8% → 0% | +20.8 points | −0.82 |
+| Lung | 29.7% → 0% | +22.3 points | −0.41 |
+| Melanoma | 18.7% → 0% | +23.1 points | −0.68 |
+| Prostate | 4.4% → 0% | +21.9 points | −1.17 |
+
+*Table 3. Clearance outcomes by cancer type under S* + the nine inputs. Overt colonies reach 0% in every type; fully-cleared probability rises and dormant-cell counts fall in every type.*
 
 ## 4. Discussion
 
-The exact bound \(W_{\rm hold}/J = 9\) is a model-internal sufficiency condition for zero colonization when the closed loop operates from the first month. The distinction between containment and clearance shows that eliminating overt colonies is not equivalent to reducing the dormant reservoir; the latter requires the additional inputs. Late-start results quantify the temporal window. The native pipeline remains the core; the real-time reconcile is an added control layer.
+The exact bound \(W_{\rm hold}/J = 9\) is a model-internal sufficiency condition for zero colonization when the closed loop operates from the first month. The distinction between containment and clearance shows that eliminating overt colonies is not equivalent to reducing the dormant reservoir; the latter requires the additional inputs. The clearance pattern holds across all five cancer types. Late-start results quantify the temporal window. The native pipeline remains the core; the real-time reconcile is an added control layer.
 
 ## 5. Conclusion
 
-Inside the Oroboro metastatic cascade model, the mesh condition S* is sufficient for zero overt colonization. Forward validation on 80,000 tanks confirms the bound and separates containment from clearance. Results are computational only.
+Inside the Oroboro metastatic cascade model, the mesh condition S* is sufficient for zero overt colonization. Forward validation on 80,000 tanks confirms the bound and separates containment from clearance. The clearance result is consistent across colorectal, ER+ breast, lung, melanoma, and prostate. Results are computational only.
 
 ## Data and code availability
 
