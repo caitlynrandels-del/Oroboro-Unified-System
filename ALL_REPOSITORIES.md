@@ -2,7 +2,7 @@
 
 Account: [caitlynrandels-del](https://github.com/caitlynrandels-del)  
 Snapshot: 4 December 2026  
-Total public repositories: 50
+Total public repositories: 53
 
 This list is the authoritative inventory for any future request to “review all GitHub.”  
 The solitary consolidated system is [Oroboro-Unified-System](https://github.com/caitlynrandels-del/Oroboro-Unified-System).
@@ -59,6 +59,9 @@ The solitary consolidated system is [Oroboro-Unified-System](https://github.com/
 | oroboro-forward-combined-run | Combined forward run of the 3D metastasis-ecosystem tank with S* mesh condition | https://github.com/caitlynrandels-del/oroboro-forward-combined-run |
 | oroboro-exit-seeking-scenario | Speculative exit-seeking scenario: egress routes, Q-tip swab and Among-Us-style mechanics | https://github.com/caitlynrandels-del/oroboro-exit-seeking-scenario |
 | oroboro-patient-specific-msk-met | Comparison of unchanged Oroboro metastasis model with public MSK-MET patient data | https://github.com/caitlynrandels-del/oroboro-patient-specific-msk-met |
+| caitlynrandels-del.github.io | User GitHub Pages site (portfolio landing page) | https://github.com/caitlynrandels-del/caitlynrandels-del.github.io |
+| oroboro-combined-analysis | Combined analysis of Oroboro metastasis simulation runs (speculative modeling only; no clinical claims) | https://github.com/caitlynrandels-del/oroboro-combined-analysis |
+| oroboro-world-offline | Smart Drift version of Oroboro World (speculative modeling only) | https://github.com/caitlynrandels-del/oroboro-world-offline |
 
 ## Canonical Systems Index
 

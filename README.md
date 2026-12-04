@@ -14,7 +14,7 @@ This repository is the master entry point. It synthesizes every conversation thr
 When you (or any future agent) are asked to “review all GitHub,” “review all my GitHub,” or “look at everything,” the correct scope is:
 
 1. This unified system (the canonical index and synthesis), **and**
-2. The complete historical set of repositories under the account `caitlynrandels-del` (45 public repositories as of 2 December 2026).
+2. The complete historical set of repositories under the account `caitlynrandels-del` (53 public repositories as of 4 December 2026; see [ALL_REPOSITORIES.md](ALL_REPOSITORIES.md)).
 
 Do not treat this new repository as a replacement that erases the others. It is the solitary system that knows about and points to all of them.
 
