@@ -1,111 +1,905 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prismatic Roquela Launcher — Caitlyn Connor Randels</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0518 70%, #000 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #e0e0ff;
-    overflow: hidden;
-    position: relative;
-  }
-  .prism-bg {
-    position: absolute;
-    inset: 0;
-    background: 
-      linear-gradient(135deg, rgba(0,180,216,0.15) 0%, transparent 40%),
-      linear-gradient(45deg, rgba(138,43,226,0.12) 0%, transparent 50%),
-      linear-gradient(225deg, rgba(255,0,128,0.08) 0%, transparent 45%);
-    pointer-events: none;
-  }
-  h1 {
-    font-size: 1.8rem;
-    font-weight: 300;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-align: center;
-    z-index: 1;
-  }
-  .subtitle {
-    font-size: 0.85rem;
-    opacity: 0.7;
-    margin-bottom: 2rem;
-    letter-spacing: 0.15em;
-    z-index: 1;
-  }
-  .qr-container {
-    position: relative;
-    padding: 18px;
-    background: linear-gradient(135deg, #00c9a7, #3d5af1, #7b2cbf, #ff006e);
-    border-radius: 24px;
-    box-shadow: 
-      0 0 40px rgba(0,201,167,0.4),
-      0 0 80px rgba(123,44,191,0.3),
-      0 20px 60px rgba(0,0,0,0.6);
-    z-index: 1;
-    transition: transform 0.4s ease;
-  }
-  .qr-container:hover {
-    transform: scale(1.02) rotate(0.5deg);
-  }
-  .qr-inner {
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    padding: 8px;
-  }
-  .qr-inner img {
-    display: block;
-    width: min(380px, 80vw);
-    height: auto;
-    border-radius: 8px;
-  }
-  .footer {
-    margin-top: 2.5rem;
-    font-size: 0.75rem;
-    opacity: 0.55;
-    text-align: center;
-    z-index: 1;
-    line-height: 1.6;
-  }
-  .signature {
-    margin-top: 0.4rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    background: linear-gradient(90deg, #00d4ff, #ff006e);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07030f" />
+  <title>OROBORO // Unified Voice & Relational Mesh (Zero-LLM)</title>
+  <style>
+    :root {
+      --bg0: #06030d;
+      --bg1: #0d051a;
+      --bg2: #19092e;
+      --cyan: #00e5ff;
+      --violet: #9d4edd;
+      --mag: #ff2a85;
+      --amber: #ffb703;
+      --ok: #2bd9a0;
+      --warn: #ff9f1c;
+      --ink: #eef0ff;
+      --dim: #9c99c7;
+      --line: rgba(0, 229, 255, 0.28);
+      --panel: rgba(12, 6, 24, 0.82);
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg0);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 35%, var(--bg2) 0%, var(--bg1) 58%, #020105 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #meshCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(6, 3, 13, 0.92), rgba(6, 3, 13, 0.45));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 14px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--mag));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 217, 160, 0.45);
+      color: var(--ok);
+      background: rgba(43, 217, 160, 0.08);
+    }
+
+    .stats {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      aside { max-height: 190px; }
+    }
+
+    .talk-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 92%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(157, 78, 221, 0.22);
+      border-color: rgba(157, 78, 221, 0.5);
+    }
+
+    .msg.oro {
+      align-self: flex-start;
+      background: rgba(0, 229, 255, 0.09);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .msg .meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 2, 10, 0.65);
+      align-items: center;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .controls-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    select {
+      background: rgba(20, 10, 40, 0.9);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      max-width: 210px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(7, 3, 15, 0.9);
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+    }
+
+    button {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--ink);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    button:hover { background: rgba(0, 229, 255, 0.24); }
+    button:active { transform: scale(0.98); }
+
+    button.mic.listening {
+      background: rgba(255, 42, 133, 0.28);
+      border-color: var(--mag);
+      color: #ffd6e8;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.4);
+    }
+
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+
+    aside h2 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .kv span:nth-child(even) { color: var(--amber); text-align: right; }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .ledger-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2px solid var(--violet);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+  </style>
 </head>
 <body>
-  <div class="prism-bg"></div>
-  <h1>Prismatic Roquela</h1>
-  <p class="subtitle">Self-Contained Entry · Full Spectrum</p>
-  <div class="qr-container">
-    <div class="qr-inner">
-      <img src="data:image/jpeg;base64,PLACEHOLDER_BASE64" alt="Roquela Prismatic QR — Full Image Contained">
+  <canvas id="meshCanvas"></canvas>
+
+  <header>
+    <div class="brand">OROBORO // UNIFIED VOICE &amp; MESH</div>
+    <div class="badge">ZERO EXTERNAL LLM · LOCAL VOICE + MESH</div>
+    <div class="stats">
+      <span id="statNodes">NODES: 0</span>
+      <span id="statEdges">SYNAPSES: 0</span>
+      <span id="statLedger">LEDGER: 0</span>
     </div>
-  </div>
-  <div class="footer">
-    Entire prismatic QR contained within this launcher.<br>
-    Independent of external systems.
-    <div class="signature">© 2026 Caitlyn Connor Randels. All rights reserved.</div>
-  </div>
+  </header>
+
+  <main>
+    <section class="talk-panel">
+      <div class="stream" id="stream"></div>
+
+      <div class="controls-bar">
+        <label><input type="checkbox" id="autoSpeak" checked /> Talk back out loud (TTS)</label>
+        <label><input type="checkbox" id="invertParityBtn" /> Flip Polarity Mesh (Δ Reconcile)</label>
+        <select id="voiceSelect" title="Select spoken voice"></select>
+        <button id="stopSpeakBtn" type="button">Stop Voice</button>
+        <button id="clearMeshBtn" type="button">Reset Mesh</button>
+      </div>
+
+      <form class="composer" id="composer">
+        <button type="button" class="mic" id="micBtn" title="Speak with microphone">🎙️ Talk</button>
+        <input type="text" id="promptInput" placeholder="Talk or type to Oroboro (e.g., 'reconcile mesh', 'how does relationship memory work?', 'teach: ...')..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside>
+      <h2>Relational Telemetry</h2>
+      <div class="kv">
+        <span>GENESIS ROOT</span><span>∞ (OG AVATAR)</span>
+        <span>COMPOSITE CENTER M</span><span id="valComposite">0.00</span>
+        <span>LOCKED POLARITY</span><span id="valLocked">0</span>
+        <span>FRUSTRATED LOOPS</span><span id="valFrustrated">0</span>
+        <span>TENSION / TRUST</span><span id="valTension">0.10 / 0.85</span>
+      </div>
+
+      <h2>Baked Corpus Pillars</h2>
+      <div style="color: var(--dim); line-height: 1.45;">
+        • <b>Primitives:</b> Genesis, Nexus, Transcriber, Dictator, Levy<br/>
+        • <b>Math:</b> Universal Decomposition R(C) = ΣR(Cᵢ) + R(I); Matthew Center M = (μ+m+Mo)/3<br/>
+        • <b>Topology:</b> NaCl ±1 Polarity Mesh, Boundary Membranes, Sponge &amp; Reconciliation<br/>
+        • <b>Worlds &amp; Domains:</b> Oroboro World, Consciousness/Petrova Line, Spatial/Lattice, Hockey, Launch &amp; Cascade Abstractions
+      </div>
+
+      <h2>Persistent Levy Ledger</h2>
+      <div class="ledger-list" id="ledgerList"></div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. ZERO-LLM RELATIONAL KERNEL (Genesis, Nexus, Transcriber, Dictator, Levy)
+    // =========================================================================
+    const STORAGE_KEY = "oroboro_unified_voice_state_v1";
+
+    const CORPUS_KNOWLEDGE = [
+      {
+        keys: ["oroboro", "genesis", "nexus", "transcriber", "dictator", "levy", "primitive", "architecture"],
+        polarity: +1,
+        reply: (ctx) =>
+          `Genesis anchors the root identity at weight ∞ while Dictator ingests your voice or text into Transcriber's chronicle. Nexus holds live memory, and Levy records every transition with a toll in our local ledger—currently ${ctx.ledgerCount} entries across ${ctx.nodeCount} nodes.`
+      },
+      {
+        keys: ["relationship", "memory", "trust", "tension", "oat", "meaning", "membrane"],
+        polarity: +1,
+        reply: (ctx) =>
+          `In Oroboro, things do not create meaning—relationships do. Instead of storing isolated facts, edges carry trust (${ctx.trust.toFixed(2)}) and tension (${ctx.tension.toFixed(2)}) across relational membranes so context and emotional trajectory shape the next response.`
+      },
+      {
+        keys: ["decomposition", "universal", "matthew", "mean", "median", "mode", "math", "equivalence", "leibniz"],
+        polarity: -1,
+        reply: (ctx) =>
+          `Universal Decomposition keeps components plus their interaction residual I so nothing is silently lost: R(C) = ΣR(Cᵢ) + R(I). Meanwhile our active Matthew Composite Center sits at M = ${ctx.composite.toFixed(2)}, damping sharp swings while tracking both central tendency and spread.`
+      },
+      {
+        keys: ["polarity", "nacl", "lattice", "frustrated", "loop", "reconcile", "sponge", "oasis", "gate"],
+        polarity: -1,
+        reply: (ctx) =>
+          `In the ±1 polarity mesh, opposite charges lock and odd or same-charge loops stay frustrated as sites of controlled motion. Right now ${ctx.lockedCount} edges are locked and ${ctx.frustratedCount} loops are frustrated; flipping parity reconciles the delta across the mesh.`
+      },
+      {
+        keys: ["world", "website", "ccrandels", "canvas", "open canvas", "torch", "petrova", "consciousness", "vision", "spatial"],
+        polarity: +1,
+        reply: (ctx) =>
+          `Your Oroboro World and Drive notes treat language as a semantic coordinate canvas where unformed spaces still exert pull and structure pre-exists marks. Speaking or typing adds live nodes to the canvas while keeping everything local and self-contained.`
+      },
+      {
+        keys: ["hockey", "avalanche", "sharks", "makar", "mackinnon", "ice", "goal"],
+        polarity: +1,
+        reply: () =>
+          `Reading the ice is pure relational timing: anticipating where the pass is going rather than chasing where the puck already was. I've logged that hockey thread into the mesh.`
+      },
+      {
+        keys: ["metastasis", "dormant", "launch", "orbit", "cascade", "simulation"],
+        polarity: -1,
+        reply: () =>
+          `Across your simulation notes, upstream thresholds, containment vs. clearance trade-offs, and closed-loop reconciliation govern how dormant states or trajectories shift—kept strictly as an in-browser relational model.`
+      }
+    ];
+
+    class OroboroUnifiedEngine {
+      constructor() {
+        this.state = this.loadState();
+        if (this.state.nodes.length === 0) {
+          this.seedInitialMesh();
+        }
+      }
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.nodes) && Array.isArray(parsed.edges) && Array.isArray(parsed.ledger)) {
+              return parsed;
+            }
+          }
+        } catch (_) {}
+        return {
+          nodes: [],
+          edges: [],
+          ledger: [],
+          trust: 0.85,
+          tension: 0.12,
+          polarityFlip: 1,
+          samples: [0.42, 0.55, 0.55, 0.78, 0.64]
+        };
+      }
+
+      saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } catch (_) {}
+      }
+
+      reset() {
+        localStorage.removeItem(STORAGE_KEY);
+        this.state = {
+          nodes: [],
+          edges: [],
+          ledger: [],
+          trust: 0.85,
+          tension: 0.12,
+          polarityFlip: 1,
+          samples: [0.42, 0.55, 0.55, 0.78, 0.64]
+        };
+        this.seedInitialMesh();
+        this.saveState();
+      }
+
+      seedInitialMesh() {
+        const seeds = [
+          { id: "GENESIS", label: "Genesis (∞)", charge: +1, x: 0.5, y: 0.5, vx: 0, vy: 0, energy: 1.0 },
+          { id: "NEXUS", label: "Nexus Hub", charge: -1, x: 0.36, y: 0.38, vx: 0.2, vy: -0.1, energy: 0.85 },
+          { id: "TRANSCRIBER", label: "Transcriber", charge: +1, x: 0.64, y: 0.38, vx: -0.2, vy: -0.1, energy: 0.85 },
+          { id: "LEVY", label: "Levy Ledger", charge: -1, x: 0.5, y: 0.68, vx: 0, vy: 0.18, energy: 0.9 },
+          { id: "MEMBRANE", label: "Membrane", charge: +1, x: 0.32, y: 0.62, vx: -0.15, vy: 0.12, energy: 0.75 },
+          { id: "DECOMP", label: "R(C)+R(I)", charge: -1, x: 0.68, y: 0.62, vx: 0.15, vy: 0.12, energy: 0.75 }
+        ];
+        this.state.nodes = seeds;
+        this.state.edges = [
+          { from: "GENESIS", to: "NEXUS", weight: 0.999 },
+          { from: "GENESIS", to: "TRANSCRIBER", weight: 0.999 },
+          { from: "GENESIS", to: "LEVY", weight: 0.999 },
+          { from: "NEXUS", to: "MEMBRANE", weight: 0.75 },
+          { from: "TRANSCRIBER", to: "DECOMP", weight: 0.75 },
+          { from: "MEMBRANE", to: "LEVY", weight: 0.6 },
+          { from: "DECOMP", to: "LEVY", weight: 0.6 }
+        ];
+        this.recordLedger("GENESIS", "Unified local voice & mesh initialized without external LLM.", 1.0);
+      }
+
+      matthewCompositeCenter() {
+        const arr = [...this.state.samples].sort((a, b) => a - b);
+        if (!arr.length) return 0;
+        const mean = arr.reduce((s, v) => s + v, 0) / arr.length;
+        const mid = Math.floor(arr.length / 2);
+        const median = arr.length % 2 !== 0 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+
+        // Mode with deterministic tie-break on highest value
+        const counts = new Map();
+        for (const v of arr) {
+          const k = v.toFixed(2);
+          counts.set(k, (counts.get(k) || 0) + 1);
+        }
+        let bestKey = arr[arr.length - 1].toFixed(2);
+        let bestCount = 0;
+        for (const [k, c] of counts.entries()) {
+          if (c > bestCount || (c === bestCount && Number(k) > Number(bestKey))) {
+            bestKey = k;
+            bestCount = c;
+          }
+        }
+        const mode = Number(bestKey);
+        return (mean + median + mode) / 3;
+      }
+
+      analyzeMesh() {
+        const byId = new Map(this.state.nodes.map((n) => [n.id, n]));
+        let lockedCount = 0;
+        let frustratedCount = 0;
+
+        for (const e of this.state.edges) {
+          const a = byId.get(e.from);
+          const b = byId.get(e.to);
+          if (!a || !b) continue;
+          const ca = a.charge * this.state.polarityFlip;
+          const cb = b.charge * this.state.polarityFlip;
+          if (ca !== cb) {
+            lockedCount++;
+            e.locked = true;
+          } else {
+            frustratedCount++;
+            e.locked = false;
+          }
+        }
+
+        return {
+          nodeCount: this.state.nodes.length,
+          edgeCount: this.state.edges.length,
+          ledgerCount: this.state.ledger.length,
+          lockedCount,
+          frustratedCount,
+          composite: this.matthewCompositeCenter(),
+          trust: this.state.trust,
+          tension: this.state.tension
+        };
+      }
+
+      recordLedger(actor, note, levyWeight) {
+        this.state.ledger.unshift({
+          ts: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          actor,
+          note,
+          levy: Number(levyWeight).toFixed(3)
+        });
+        if (this.state.ledger.length > 80) {
+          this.state.ledger.length = 80;
+        }
+      }
+
+      togglePolarity() {
+        this.state.polarityFlip *= -1;
+        this.state.tension = Math.max(0.05, Math.min(0.95, this.state.tension + 0.06));
+        this.recordLedger("RECONCILE", `Polarity flip -> ${this.state.polarityFlip > 0 ? "+1/-1" : "-1/+1"}`, 0.999);
+        this.saveState();
+        const stats = this.analyzeMesh();
+        return `Delta reconciled across the polarity mesh: ${stats.lockedCount} opposite-charge bonds locked and ${stats.frustratedCount} same-charge edges held open as active drift.`;
+      }
+
+      ingestUtterance(rawText, source = "text") {
+        const text = (rawText || "").trim();
+        if (!text) return "";
+
+        // Support direct teaching syntax: "teach: key -> response" or "teach: statement"
+        const teachMatch = text.match(/^teach:\s*(.+)$/i);
+        if (teachMatch) {
+          const payload = teachMatch[1].trim();
+          this.state.taught = this.state.taught || [];
+          this.state.taught.unshift(payload);
+          this.state.trust = Math.min(1.0, this.state.trust + 0.04);
+          this.recordLedger("TRANSCRIBER", `Taught entry: "${payload.slice(0, 60)}"`, 0.950);
+          this.saveState();
+          return `Stored in the persistent ledger and Transcriber: "${payload}". Next time we touch that thread, I'll fold it back in.`;
+        }
+
+        const lower = text.toLowerCase();
+        const tokens = lower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+        const primaryToken = (tokens[0] || "UTTERANCE").toUpperCase().slice(0, 14);
+
+        // Update samples for Matthew Composite Center
+        const sampleVal = Math.min(1.0, Math.max(0.1, (text.length % 17) / 17));
+        this.state.samples.push(sampleVal);
+        if (this.state.samples.length > 24) this.state.samples.shift();
+
+        // Update relational trust & tension
+        const hasFriction = /(stuck|broken|frustrat|wrong|error|why|help|loop|storm)/.test(lower);
+        if (hasFriction) {
+          this.state.tension = Math.min(0.95, this.state.tension + 0.08);
+          this.state.trust = Math.max(0.25, this.state.trust - 0.02);
+        } else {
+          this.state.tension = Math.max(0.05, this.state.tension - 0.03);
+          this.state.trust = Math.min(1.0, this.state.trust + 0.02);
+        }
+
+        // Match corpus pillars
+        let matchedPillar = null;
+        let bestScore = 0;
+        for (const p of CORPUS_KNOWLEDGE) {
+          let score = 0;
+          for (const k of p.keys) {
+            if (lower.includes(k)) score += 2;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            matchedPillar = p;
+          }
+        }
+
+        const charge = matchedPillar ? matchedPillar.polarity : (this.state.nodes.length % 2 === 0 ? +1 : -1);
+        const newNodeId = `N_${primaryToken}_${(this.state.nodes.length + 1)}`;
+        const angle = (this.state.nodes.length * 1.15) % (Math.PI * 2);
+        const radius = 0.14 + ((this.state.nodes.length * 0.037) % 0.24);
+
+        this.state.nodes.push({
+          id: newNodeId,
+          label: tokens.slice(0, 2).join(" ") || text.slice(0, 14),
+          charge,
+          x: Math.min(0.88, Math.max(0.12, 0.5 + Math.cos(angle) * radius)),
+          y: Math.min(0.86, Math.max(0.14, 0.5 + Math.sin(angle) * radius)),
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          energy: 0.9
+        });
+
+        // Connect to GENESIS and up to 2 recent/related nodes
+        this.state.edges.push({ from: "GENESIS", to: newNodeId, weight: 0.72 });
+        if (this.state.nodes.length > 2) {
+          const prev = this.state.nodes[this.state.nodes.length - 2];
+          this.state.edges.push({ from: prev.id, to: newNodeId, weight: 0.65 });
+        }
+
+        const stats = this.analyzeMesh();
+        const levyToll = (0.5 + Math.min(0.499, tokens.length * 0.05)).toFixed(3);
+        this.recordLedger(source.toUpperCase(), `"${text.slice(0, 64)}" -> ${newNodeId}`, levyToll);
+        this.saveState();
+
+        // Check taught entries first
+        if (this.state.taught && this.state.taught.length) {
+          const hit = this.state.taught.find((entry) =>
+            tokens.some((t) => t.length > 3 && entry.toLowerCase().includes(t))
+          );
+          if (hit) {
+            return `Recalling what you taught me in the ledger: ${hit} (Node ${newNodeId} linked; trust ${stats.trust.toFixed(2)}).`;
+          }
+        }
+
+        if (matchedPillar) {
+          return matchedPillar.reply(stats);
+        }
+
+        return `Dictator logged "${text}" as node ${newNodeId} (charge ${charge > 0 ? "+1" : "-1"}) and linked it to Genesis and the mesh. Composite center is ${stats.composite.toFixed(2)} with ${stats.lockedCount} locked and ${stats.frustratedCount} frustrated edges. What should we connect next?`;
+      }
+    }
+
+    // =========================================================================
+    // 2. VOICE IN (SpeechRecognition) & VOICE OUT (speechSynthesis)
+    // =========================================================================
+    const engine = new OroboroUnifiedEngine();
+    const streamEl = document.getElementById("stream");
+    const promptInput = document.getElementById("promptInput");
+    const composerEl = document.getElementById("composer");
+    const micBtn = document.getElementById("micBtn");
+    const autoSpeakEl = document.getElementById("autoSpeak");
+    const voiceSelectEl = document.getElementById("voiceSelect");
+    const stopSpeakBtn = document.getElementById("stopSpeakBtn");
+    const clearMeshBtn = document.getElementById("clearMeshBtn");
+    const invertParityBtn = document.getElementById("invertParityBtn");
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      voiceSelectEl.innerHTML = "";
+      voices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.lang && v.lang.startsWith("en")) opt.selected = true;
+        voiceSelectEl.appendChild(opt);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakOutLoud(text) {
+      if (!autoSpeakEl.checked || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const selectedIdx = Number(voiceSelectEl.value);
+        if (!Number.isNaN(selectedIdx) && voices[selectedIdx]) {
+          utter.voice = voices[selectedIdx];
+        }
+        utter.rate = 1.02;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    function appendMessage(role, label, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      div.innerHTML = `<div class="meta"><span>${label}</span><span>${time}</span></div><div>${escapeHtml(text)}</div>`;
+      streamEl.appendChild(div);
+      streamEl.scrollTop = streamEl.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTelemetry() {
+      const s = engine.analyzeMesh();
+      document.getElementById("statNodes").textContent = `NODES: ${s.nodeCount}`;
+      document.getElementById("statEdges").textContent = `SYNAPSES: ${s.edgeCount}`;
+      document.getElementById("statLedger").textContent = `LEDGER: ${s.ledgerCount}`;
+      document.getElementById("valComposite").textContent = s.composite.toFixed(2);
+      document.getElementById("valLocked").textContent = String(s.lockedCount);
+      document.getElementById("valFrustrated").textContent = String(s.frustratedCount);
+      document.getElementById("valTension").textContent = `${s.tension.toFixed(2)} / ${s.trust.toFixed(2)}`;
+
+      const ledgerList = document.getElementById("ledgerList");
+      ledgerList.innerHTML = engine.state.ledger
+        .slice(0, 14)
+        .map(
+          (item) =>
+            `<div class="ledger-item"><b>[${item.actor}]</b> ${escapeHtml(item.note)} <span style="color:var(--dim);">(${item.ts} · w=${item.levy})</span></div>`
+        )
+        .join("");
+    }
+
+    function handleUserInput(text, source = "text") {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      appendMessage("user", source === "voice" ? "YOU (MIC)" : "YOU", clean);
+      const reply = engine.ingestUtterance(clean, source);
+      appendMessage("oro", "OROBORO (LOCAL MESH)", reply);
+      renderTelemetry();
+      speakOutLoud(reply);
+    }
+
+    composerEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = promptInput.value;
+      promptInput.value = "";
+      handleUserInput(val, "text");
+    });
+
+    invertParityBtn.addEventListener("change", () => {
+      const reply = engine.togglePolarity();
+      appendMessage("oro", "OROBORO (RECONCILE)", reply);
+      renderTelemetry();
+      speakOutLoud(reply);
+    });
+
+    stopSpeakBtn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    clearMeshBtn.addEventListener("click", () => {
+      engine.reset();
+      streamEl.innerHTML = "";
+      const greeting = "Mesh and ledger reset to Genesis root. Ready when you talk.";
+      appendMessage("oro", "OROBORO (GENESIS)", greeting);
+      renderTelemetry();
+      speakOutLoud(greeting);
+    });
+
+    // Speech Recognition setup
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("listening");
+        micBtn.textContent = "🔴 Listening...";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || "";
+        if (transcript) {
+          handleUserInput(transcript, "voice");
+        }
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ Talk";
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ Talk";
+      };
+    }
+
+    micBtn.addEventListener("click", () => {
+      if (!recognition) {
+        appendMessage("oro", "OROBORO (SYSTEM)", "Speech recognition isn't available in this browser—type below and I will still speak back.");
+        return;
+      }
+      if (isListening) {
+        recognition.stop();
+      } else {
+        try {
+          recognition.start();
+        } catch (_) {}
+      }
+    });
+
+    // =========================================================================
+    // 3. LIVE CANVAS MESH RENDERER (Nodes, Opposite-Charge Locks & Drift)
+    // =========================================================================
+    const canvas = document.getElementById("meshCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function stepMesh() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const nodes = engine.state.nodes;
+      const byId = new Map(nodes.map((n) => [n.id, n]));
+
+      // Gentle orbital & spring drift
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.id === "GENESIS") {
+          n.x = 0.5;
+          n.y = 0.5;
+          continue;
+        }
+        const dx = 0.5 - n.x;
+        const dy = 0.5 - n.y;
+        n.vx = (n.vx + dx * 0.0008 - n.vy * 0.0007) * 0.96;
+        n.vy = (n.vy + dy * 0.0008 + n.vx * 0.0007) * 0.96;
+        n.x = Math.min(0.92, Math.max(0.08, n.x + n.vx * 0.004));
+        n.y = Math.min(0.9, Math.max(0.1, n.y + n.vy * 0.004));
+      }
+
+      ctx.fillStyle = "rgba(6, 3, 13, 0.24)";
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw edges
+      for (const e of engine.state.edges) {
+        const a = byId.get(e.from);
+        const b = byId.get(e.to);
+        if (!a || !b) continue;
+        const ax = a.x * w, ay = a.y * h;
+        const bx = b.x * w, by = b.y * h;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        if (e.locked) {
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.28)";
+          ctx.setLineDash([]);
+        } else {
+          ctx.strokeStyle = "rgba(255, 42, 133, 0.25)";
+          ctx.setLineDash([4, 4]);
+        }
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Draw nodes
+      for (const n of nodes) {
+        const px = n.x * w;
+        const py = n.y * h;
+        const isGenesis = n.id === "GENESIS";
+        const r = isGenesis ? 9 : 5.5;
+        const chargeSign = n.charge * engine.state.polarityFlip;
+
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = isGenesis
+          ? "#ffb703"
+          : chargeSign > 0
+          ? "#00e5ff"
+          : "#9d4edd";
+        ctx.fill();
+
+        ctx.font = "10px ui-monospace, Menlo, monospace";
+        ctx.fillStyle = "rgba(238, 240, 255, 0.65)";
+        ctx.fillText(n.label, px + r + 5, py + 3);
+      }
+
+      requestAnimationFrame(stepMesh);
+    }
+
+    // Boot welcome
+    renderTelemetry();
+    const initialMsg =
+      "I'm online locally with zero external LLM calls—combining your Genesis, Nexus, Transcriber, Dictator, Levy, Polarity Mesh, and relational memory concepts. Tap Talk or type a thought and I'll answer.";
+    appendMessage("oro", "OROBORO (UNIFIED)", initialMsg);
+    stepMesh();
+  </script>
 </body>
 </html>
