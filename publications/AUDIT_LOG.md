@@ -1,5 +1,61 @@
 # Publications audit log
 
+## Entry — 8 December 2026, 12:55 PM MT (America/Denver)
+
+**Auditor:** Grok Bot  
+**Scope:** Preprint-deposition package for the metastatic cascade papers, authorized for `Oroboro-Unified-System` on `main` only.  
+**Writes:** This commit only. Other repositories were not modified. Nothing was submitted to bioRxiv, Zenodo, or OSF. No accounts, GitHub releases, or tags were created.
+
+Oroboro content is speculative modeling only. No clinical or operational claims.
+
+### Status recorded
+
+The metastatic cascade bioRxiv-style manuscript and the complete study with code are **ready for public preprint deposition, not yet deposited.**
+
+Checklist, submission steps, blockers, and links: [`Metastatic_Cascade_Preprint_Package.md`](./Metastatic_Cascade_Preprint_Package.md).
+
+| Paper | Drive file | Size | Deposition status |
+|---|---|---|---|
+| bioRxiv-style main manuscript | [Metastatic_Cascade_bioRxiv_Style_Randels_2026.pdf](https://drive.google.com/file/d/1oemAvTDNjGyeI8_UFkKQhXay1sP5tWDw/view) | 13,145 bytes | Ready for deposition. Not deposited. |
+| Complete study with code (proposed supplement) | [Metastatic_Cascade_Complete_Study_with_Code_Randels_2026.pdf](https://drive.google.com/file/d/1OlvTYZIMGEumSyr22Mdq2uIpvbqe1BZT/view) | 105,102 bytes | Prepared, but not clean enough to upload unchanged. Not deposited. |
+
+Page counts were not verified. The PDF binaries could not be downloaded anonymously (redirect to Google sign-in), and the Drive text extract has no page markers for the main manuscript.
+
+### What was checked
+
+- Both Drive PDFs, read through the Google Drive connector.
+- [metastatic-cascade-analysis](https://github.com/caitlynrandels-del/metastatic-cascade-analysis): `LICENSE` is MIT (Copyright (c) 2026 Caitlyn Randels). README links the two PDFs above plus `Metastatic_Cascade_Analysis_Main_Randels_2026.pdf`. Those Drive links redirect anonymous visitors to Google sign-in. GitHub and in-repo links in that README resolved.
+- [oroboro-metastasis-ecosystem](https://github.com/caitlynrandels-del/oroboro-metastasis-ecosystem): `LICENSE` is MIT.
+- [Oroboro/consciousness-mapping](https://github.com/caitlynrandels-del/Oroboro/tree/main/consciousness-mapping): cascade-related notes are present; the repository `LICENSE` is MIT. This material is background, not the bioRxiv main manuscript.
+- No `.zenodo.json`. No GitHub releases or tags on metastatic-cascade-analysis, oroboro-metastasis-ecosystem, or Oroboro-Unified-System.
+- No separate publications index exists in this folder besides this audit log. No index file was created.
+
+### What was added in this commit
+
+- `publications/Metastatic_Cascade_Preprint_Package.md`
+- This audit-log entry.
+
+### Issues to resolve before deposition
+
+- Main PDF data/code availability statement names “the associated repository” but gives no URL.
+- Main PDF has no References section and no figures or tables in the extracted text.
+- The complete-study PDF opens with the repository README (including a superseded-code note), credits section 2 to “Pip Window (prepared for Caitlyn Connor Randels)”, and includes the known stub that claims a 50-page sponge-and-layer extract it does not contain.
+- One embedded conclusion in that compilation says upstream “Therapies” lose “therapeutic potential”. That is clinical-sounding and should be softened before the compilation is used as a supplement.
+- Drive PDF links are not public.
+
+### What remains open from earlier audits
+
+- Cascade v1–v5 original PDF/Word binaries, and the stub `Sponge_and_Layer_Effects_in_a_Calibrated_Metastatic_Cascade_Model.md`.
+- epilepsy-sim compiled DOCX/PDF.
+- Prevention-lever manuscript: `oroboro-prevention-paper/papers/metastasis_insilico_paper.txt` is now present (about 6,700 words; title “Where metastasis is won and lost…”). The 30 November gap that this text was missing from that repo is closed there. It is not copied into unified `publications/`.
+- Gemini shares `https://share.gemini.google/fai4zKwu3Nx4` and `https://share.gemini.google/qWQOZj1jK5Ur`.
+- Meta-Thesis share transcript not recovered.
+- Grok share “Cold Case for Oroboro System Analysis” full conversation not recovered.
+- `Oroboro_IP_Screen_for_Counsel.pdf` remains withheld.
+- Deliverables not found in any public repo on 2 December 2026: `perpendicular_spreadsheet.html`, `perpendicular_spreadsheet_loaded.html`, `minimal_perpendicular_lattice.html`, `oroboro_launch_fits.png`.
+
+---
+
 ## Entry — 2 December 2026, 8:09 PM CT (America/Chicago)
 
 **Auditor:** Grok Bot  
